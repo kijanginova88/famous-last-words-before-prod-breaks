@@ -7,13 +7,15 @@ breaks production, to /output/entry.txt (program/v1 harness).
 
 import os
 
-LINE = "I renamed the production database 'test' so nothing bad can happen to it. Deploying."
+def famous_last_words() -> str:
+    """The line: a confident logic error, test/prod mix-up, delivered deadpan."""
+    return "I renamed the production database 'test' so nothing bad can happen to it. Deploying."
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(famous_last_words() + "\n")
 
 
 if __name__ == "__main__":
